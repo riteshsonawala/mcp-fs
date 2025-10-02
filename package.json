@@ -1,0 +1,9 @@
+{
+  "name": "mcp-notes",
+  "version": "0.1.0",
+  "description": "MCP server for saving Claude's outputs as notes to a local directory",
+  "main": "server.py",
+  "keywords": ["mcp", "notes", "filesystem"],
+  "author": "",
+  "license": "MIT"
+}
