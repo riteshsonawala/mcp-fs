@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import asyncio
 import os
+import asyncio
 from pathlib import Path
 from datetime import datetime
 from mcp.server import Server
@@ -17,10 +17,10 @@ NOTES_DIR = Path(os.getenv("NOTES_DIR", DEFAULT_NOTES_DIR))
 NOTES_DIR.mkdir(parents=True, exist_ok=True)
 
 # Create the MCP server
-app = Server("mcp-notes")
+mcp_server = Server("mcp-notes")
 
 
-@app.list_tools()
+@mcp_server.list_tools()
 async def list_tools() -> list[Tool]:
     """List available note-taking tools."""
     return [
@@ -104,7 +104,7 @@ async def list_tools() -> list[Tool]:
     ]
 
 
-@app.call_tool()
+@mcp_server.call_tool()
 async def call_tool(name: str, arguments: dict) -> list[TextContent]:
     """Handle tool calls for note-taking operations."""
 
@@ -239,14 +239,19 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
 
 
 async def main():
-    """Run the MCP server."""
+    """Run the MCP server using stdio transport."""
     async with stdio_server() as (read_stream, write_stream):
-        await app.run(
+        await mcp_server.run(
             read_stream,
             write_stream,
-            app.create_initialization_options()
+            mcp_server.create_initialization_options()
         )
 
 
+
 if __name__ == "__main__":
+    import sys
+    print(f"Starting MCP Notes Server", file=sys.stderr)
+    print(f"Notes directory: {NOTES_DIR}", file=sys.stderr)
     asyncio.run(main())
+
